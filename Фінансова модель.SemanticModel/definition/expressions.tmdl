@@ -1,0 +1,14 @@
+expression StartDate = #date(2026, 1, 1) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]
+	lineageTag: 393bb7da-246d-4f86-b4f4-ef2f7e14d8e8
+
+	annotation PBI_NavigationStepName = Навігація
+
+	annotation PBI_ResultType = Date
+
+expression EndDate = #date(2035, 12, 31) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]
+	lineageTag: eb422902-5098-4f0f-b74e-2e3e308b5a7d
+
+	annotation PBI_NavigationStepName = Навігація
+
+	annotation PBI_ResultType = Date
+

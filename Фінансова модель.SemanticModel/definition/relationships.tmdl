@@ -1,0 +1,5 @@
+relationship fc5b1cfd-d268-47b9-9c9e-d62f9f81f7d9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_8b7ff335-f475-4283-8563-fd8963c5dea3.Date
+

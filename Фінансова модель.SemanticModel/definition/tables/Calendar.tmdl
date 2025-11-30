@@ -1,0 +1,55 @@
+table Calendar
+	lineageTag: fd048f13-e901-4009-8831-1af4af4e3fa0
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 20e9c74a-4c98-44a4-9244-7871dcf40efb
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Варіація
+			isDefault
+			relationship: fc5b1cfd-d268-47b9-9c9e-d62f9f81f7d9
+			defaultHierarchy: LocalDateTable_8b7ff335-f475-4283-8563-fd8963c5dea3.'Ієрархія дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Індекс
+		dataType: int64
+		formatString: 0
+		lineageTag: 845e4e67-3f26-4bcf-9568-f6cfdd5dd6bf
+		summarizeBy: sum
+		sourceColumn: Індекс
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = m
+		mode: import
+		source = ```
+				let
+				//використовуємо параметр для встановлення дати початку
+				    Source  = StartDate,
+				// Знаходимо сьогоднішню дату 
+				    End = EndDate,
+				//розраховуємо кількість днів між початковою датою та сьогоднішнім днем
+				    #"Duration Of Days" = Duration.Days( End - Source ) + 1,
+				//створюємо список всіх днів між початковою датою та сьогоднішньою    
+				    #"List Of Days" = List.Dates( Source, #"Duration Of Days", #duration( 1,0,0,0 ) ),
+				// перетворюємо список на таблицю    
+				    #"Turn To Table" = Table.FromList(#"List Of Days", Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				// перейменовуємо та змінюємо тип даних    
+				    #"Rename And Change of Type" = Table.TransformColumnTypes( Table.RenameColumns(#"Turn To Table",{{"Column1", "Date"}}), {{"Date", type date}} ),
+				    #"Обчислений початок місяця" = Table.TransformColumns(#"Rename And Change of Type",{{"Date", Date.StartOfMonth, type date}}),
+				    #"Видалені повтори" = Table.Distinct(#"Обчислений початок місяця"),
+				    #"Доданий індекс" = Table.AddIndexColumn(#"Видалені повтори", "Індекс", 1, 1, Int64.Type)
+				in
+				    #"Доданий індекс"
+				```
+
+	annotation PBI_NavigationStepName = Навігація
+
+	annotation PBI_ResultType = Table
+

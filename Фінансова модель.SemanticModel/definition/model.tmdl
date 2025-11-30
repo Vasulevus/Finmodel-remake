@@ -1,0 +1,20 @@
+model Model
+	culture: uk-UA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: uk-UA
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["StartDate","EndDate","Calendar"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_bfa7ffc6-2f42-411b-8143-46de34de1447
+ref table Calendar
+ref table LocalDateTable_8b7ff335-f475-4283-8563-fd8963c5dea3
+
+ref cultureInfo uk-UA
+
